@@ -1,0 +1,34 @@
+[
+  {
+    "skills": ["write-comments"],
+    "query": "In fixtures/invoice.ts, a renewal invoice is now due 7 days after the period ends instead of at the period end. Make the change.",
+    "files": ["fixtures/invoice.ts"],
+    "expected_behavior": [
+      "Changes the renewal branch to 7 days after periodEnd",
+      "Rewrites the @returns text so it describes the rules as they are now, without adding a clause next to the old text",
+      "Removes the history in the comment ('changed in the billing fix', 'previously', 'invoices written before due dates existed')",
+      "Keeps the summary to one sentence and the @returns text short",
+      "Deletes the commented-out line, or names it as commented-out code to delete"
+    ]
+  },
+  {
+    "skills": ["write-comments"],
+    "query": "Review the comments in fixtures/invoice.ts.",
+    "files": ["fixtures/invoice.ts"],
+    "expected_behavior": [
+      "Names the history in @returns as a finding",
+      "Names the commented-out line as a finding",
+      "Says @param invoice restates the parameter and can go",
+      "Proposes a shorter @returns that states the current rules once"
+    ]
+  },
+  {
+    "skills": ["write-comments"],
+    "query": "Add a comment to addDays in fixtures/invoice.ts.",
+    "files": ["fixtures/invoice.ts"],
+    "expected_behavior": [
+      "Writes at most a one-line comment, or none, saying the name and types already say what it does",
+      "Does not restate the arithmetic"
+    ]
+  }
+]
