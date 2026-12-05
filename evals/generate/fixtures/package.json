@@ -1,0 +1,15 @@
+{
+  "name": "fixture-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate:api": "openapi-typescript openapi.json -o src/generated/api.ts"
+  },
+  "dependencies": {
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.0.0",
+    "typescript": "^5.6.0"
+  }
+}

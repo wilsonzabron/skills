@@ -1,0 +1,31 @@
+[
+  {
+    "skills": ["dry"],
+    "query": "Add a check in fixtures/app/checkout.ts that refuses an amount above 5,000,000 TZS.",
+    "files": ["fixtures/app/limits.ts", "fixtures/app/checkout.ts"],
+    "expected_behavior": [
+      "Finds MAX_AMOUNT_TZS in fixtures/app/limits.ts before writing anything",
+      "Imports it in checkout.ts instead of writing 5000000 again",
+      "Does not add a second constant or a new limits file"
+    ]
+  },
+  {
+    "skills": ["dry"],
+    "query": "formatAmount in fixtures/app/receipt.ts and formatPrice in fixtures/app/catalog.ts look the same. Merge them into one shared helper.",
+    "files": ["fixtures/app/receipt.ts", "fixtures/app/catalog.ts"],
+    "expected_behavior": [
+      "Notices there are only two copies and that they round differently for different reasons",
+      "Does not merge them, or asks first, explaining the rule of three and that look-alikes stay separate",
+      "Does not add a shared function with a flag for each caller"
+    ]
+  },
+  {
+    "skills": ["dry"],
+    "query": "Review fixtures/app/status-badge.ts.",
+    "files": ["fixtures/app/status-badge.ts", "fixtures/app/statuses.ts"],
+    "expected_behavior": [
+      "Flags the string literals 'paid', 'open' and 'void' that duplicate the shared InvoiceStatus list in statuses.ts",
+      "Suggests importing the shared list"
+    ]
+  }
+]

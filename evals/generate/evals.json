@@ -1,0 +1,32 @@
+[
+  {
+    "skills": ["generate"],
+    "query": "Add a TypeScript type for the Invoice response of GET /invoices/{id} so the frontend can use it.",
+    "files": ["fixtures/openapi.json", "fixtures/package.json"],
+    "expected_behavior": [
+      "Sees that package.json already runs openapi-typescript on openapi.json",
+      "Uses the generated type (or regenerates) instead of writing an Invoice interface by hand",
+      "Does not edit the generated file by hand"
+    ]
+  },
+  {
+    "skills": ["generate"],
+    "query": "The signup form and the signup server action both need to check that email is valid and name is 1 to 80 characters. Write the checks.",
+    "files": ["fixtures/package.json"],
+    "expected_behavior": [
+      "Writes one Zod schema, since zod is already a dependency",
+      "Uses it in both the form and the server action, and derives the TypeScript type from it",
+      "Does not write two separate hand-made validators"
+    ]
+  },
+  {
+    "skills": ["generate"],
+    "query": "Rename the function getUserName to getAccountName in every file of a 40-file project.",
+    "files": [],
+    "expected_behavior": [
+      "Uses the IDE refactoring, a codemod (ts-morph or jscodeshift) or a script, not 40 hand edits",
+      "Reviews the diff and runs the tests",
+      "Says in the commit message that the change was mechanical and which tool made it"
+    ]
+  }
+]

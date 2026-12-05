@@ -1,70 +1,68 @@
-# write-adr
+# skills
 
-An Agent Skill that writes architecture decision records (ADRs) in a short format based on
-[MADR 4.0.0](https://adr.github.io/madr/). Before it writes one, it checks that the decision is worth recording: hard
-to reverse, surprising without context, and chosen from real alternatives. If the decision fails a test, it writes no
-ADR and says where the reason belongs instead.
+Agent Skills for engineering work, for Claude Code and any client that reads the Agent Skills format. Each skill is
+its own plugin, so a project enables only the ones it needs.
 
-It also:
-
-- finds the project's decisions folder (`docs/decisions/`, `docs/adr/`, `doc/adr/` or `docs/architecture/decisions/`)
-  and follows the project's own rules where they differ;
-- refuses to write a duplicate of an accepted ADR;
-- numbers the file, fills the template, and keeps the README index current;
-- supersedes an old ADR by changing only its status line;
-- records a follow-up that keeps the decision (corrected evidence, a clarification, a later ADR's effect) as a dated
-  entry in an append-only Amendments section;
-- runs a bundled checker for file names, numbers, sections, status and index rows.
+| Skill | What it does |
+|---|---|
+| [write-adr](skills/write-adr/SKILL.md) | Writes, supersedes or amends architecture decision records in a short MADR-based format, after checking the decision deserves one. Bundles a checker for the decisions folder. |
+| [write-comments](skills/write-comments/SKILL.md) | Keeps code comments short and current: rewrite instead of append, one line per tag, no history, no commented-out code. |
+| [dry](skills/dry/SKILL.md) | One place per rule, list and contract; find existing code before writing; wait for the third copy before abstracting. |
+| [generate](skills/generate/SKILL.md) | Generates types, clients and validation from one source, uses migration generators and codemods, and prefers a library to a home-made utility. |
 
 ## Install
 
-Claude Code, as a plugin:
+Claude Code, as plugins:
 
 ```text
-/plugin marketplace add wilsonzabron/adr-skill
-/plugin install adr@adr-skill
+/plugin marketplace add wilsonzabron/skills
+/plugin install adr@wilsonzabron-skills
+/plugin install comments@wilsonzabron-skills
+/plugin install dry@wilsonzabron-skills
+/plugin install generate@wilsonzabron-skills
 ```
 
-Then ask Claude to record a decision, or run `/adr:write-adr <decision title>`.
+For a whole team, add them to the project's `.claude/settings.json`:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "wilsonzabron-skills": { "source": { "source": "github", "repo": "wilsonzabron/skills" } }
+  },
+  "enabledPlugins": {
+    "adr@wilsonzabron-skills": true,
+    "comments@wilsonzabron-skills": true,
+    "dry@wilsonzabron-skills": true,
+    "generate@wilsonzabron-skills": true
+  }
+}
+```
 
 Any client that reads Agent Skills, with the [skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-npx skills add wilsonzabron/adr-skill
+npx skills add wilsonzabron/skills
 ```
 
-Or copy `skills/write-adr/` into `.claude/skills/` (one project) or `~/.claude/skills/` (every project).
+Or copy a folder from `skills/` into `.claude/skills/` (one project) or `~/.claude/skills/` (every project).
 
-## What is in it
+A project's own rules (its `CLAUDE.md`, contributing guide or docs) win where they differ from a skill.
 
-```text
-skills/write-adr/
-  SKILL.md                    the steps the agent follows
-  assets/adr-template.md      the ADR template
-  scripts/check_decisions.py  the checker (Python 3, standard library only)
-evals/                        test prompts with the expected behaviour, and a fixture project
-```
-
-Run the checker yourself:
+## The ADR checker
 
 ```bash
 python skills/write-adr/scripts/check_decisions.py docs/decisions
 ```
 
-It exits with 1 and lists every problem, so it can run in CI.
-
-## The ADR format
-
-Status (with date and deciders), Context, Decision, Consequences and Confirmation, plus Decision drivers, Considered
-options and Links when they add something. Confirmation names the test, lint rule or CI check that shows the decision
-is followed. A full example is in `evals/fixtures/project/docs/decisions/`.
+It checks file names, numbers, sections, status, index rows and the Amendments section, and exits with 1 on any
+problem, so it can run in CI.
 
 ## Evals
 
-`evals/evals.json` holds five cases: a new ADR, a change that needs none, a supersede, a duplicate, and an amendment. Run each
-prompt in a copy of `evals/fixtures/project/` with the skill installed and compare the result with
+`evals/<skill>/evals.json` holds test prompts with the expected behaviour, and `evals/<skill>/fixtures/` the files they
+use. Run each prompt in a copy of the fixtures with the skill installed and compare the result with
 `expected_behavior`.
 
 ## Licence
 
-MIT. The template is based on MADR (MIT OR CC0-1.0); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+MIT. Sources and borrowed material are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

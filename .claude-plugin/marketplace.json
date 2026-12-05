@@ -1,17 +1,49 @@
 {
-  "name": "adr-skill",
+  "name": "wilsonzabron-skills",
   "owner": { "name": "wilsonzabron", "url": "https://github.com/wilsonzabron" },
   "metadata": {
-    "description": "The write-adr skill for Claude Code and other Agent Skills clients."
+    "description": "Agent Skills for engineering work: decision records, code comments, DRY and code generation."
   },
   "plugins": [
     {
       "name": "adr",
       "source": "./",
-      "description": "Writes or supersedes architecture decision records in a short MADR-based format, after checking that the decision deserves one.",
+      "strict": false,
+      "skills": ["./skills/write-adr"],
+      "description": "Writes, supersedes or amends architecture decision records in a short MADR-based format, after checking that the decision deserves one.",
       "version": "1.1.0",
       "license": "MIT",
       "keywords": ["adr", "madr", "documentation"]
+    },
+    {
+      "name": "comments",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/write-comments"],
+      "description": "Keeps code comments short and current in any language: rewrite instead of append, one line per tag, no history, no commented-out code.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "keywords": ["comments", "javadoc", "jsdoc", "docstrings"]
+    },
+    {
+      "name": "dry",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/dry"],
+      "description": "Keeps each rule, list and contract in one place, finds existing code before writing new code, and knows where DRY stops.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "keywords": ["dry", "reuse", "refactoring", "single-source-of-truth"]
+    },
+    {
+      "name": "generate",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/generate"],
+      "description": "Replaces hand-written mechanical work with generated types and clients, schema-first validation, migration generators, codemods and libraries.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "keywords": ["codegen", "codemod", "openapi", "zod", "boilerplate"]
     }
   ]
 }
