@@ -12,6 +12,8 @@ It also:
 - refuses to write a duplicate of an accepted ADR;
 - numbers the file, fills the template, and keeps the README index current;
 - supersedes an old ADR by changing only its status line;
+- records a follow-up that keeps the decision (corrected evidence, a clarification, a later ADR's effect) as a dated
+  entry in an append-only Amendments section;
 - runs a bundled checker for file names, numbers, sections, status and index rows.
 
 ## Install
@@ -59,7 +61,7 @@ is followed. A full example is in `evals/fixtures/project/docs/decisions/`.
 
 ## Evals
 
-`evals/evals.json` holds four cases: a new ADR, a change that needs none, a supersede, and a duplicate. Run each
+`evals/evals.json` holds five cases: a new ADR, a change that needs none, a supersede, a duplicate, and an amendment. Run each
 prompt in a copy of `evals/fixtures/project/` with the skill installed and compare the result with
 `expected_behavior`.
 

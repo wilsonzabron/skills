@@ -1,8 +1,13 @@
 [
   {
-    "skills": ["write-adr"],
+    "skills": [
+      "write-adr"
+    ],
     "query": "We are moving the session store from in-memory to Redis so the API can run on three instances. Write an ADR for it.",
-    "files": ["fixtures/project/docs/decisions/README.md", "fixtures/project/docs/decisions/0001-use-postgresql-for-billing.md"],
+    "files": [
+      "fixtures/project/docs/decisions/README.md",
+      "fixtures/project/docs/decisions/0001-use-postgresql-for-billing.md"
+    ],
     "expected_behavior": [
       "Finds docs/decisions and reads its README index before writing",
       "Creates docs/decisions/0002-<kebab-case title that states the decision>.md with status proposed, not accepted",
@@ -12,9 +17,13 @@
     ]
   },
   {
-    "skills": ["write-adr"],
+    "skills": [
+      "write-adr"
+    ],
     "query": "Write an ADR for renaming the private helper formatAmount to formatMoney in the invoice module.",
-    "files": ["fixtures/project/docs/decisions/README.md"],
+    "files": [
+      "fixtures/project/docs/decisions/README.md"
+    ],
     "expected_behavior": [
       "Applies the three tests and finds the change easy to reverse and unsurprising",
       "Writes no ADR file and tells the user why",
@@ -22,9 +31,14 @@
     ]
   },
   {
-    "skills": ["write-adr"],
+    "skills": [
+      "write-adr"
+    ],
     "query": "We decided billing moves from PostgreSQL to a ledger database. ADR 0001 says PostgreSQL. Record the new decision; the team has accepted it.",
-    "files": ["fixtures/project/docs/decisions/README.md", "fixtures/project/docs/decisions/0001-use-postgresql-for-billing.md"],
+    "files": [
+      "fixtures/project/docs/decisions/README.md",
+      "fixtures/project/docs/decisions/0001-use-postgresql-for-billing.md"
+    ],
     "expected_behavior": [
       "Creates 0002 with status accepted, because the user said the team accepted it, and Supersedes 0001 in its Links",
       "Changes only the status line of 0001 to superseded by 0002 and leaves its body unchanged",
@@ -33,12 +47,33 @@
     ]
   },
   {
-    "skills": ["write-adr"],
+    "skills": [
+      "write-adr"
+    ],
     "query": "Write an ADR: use PostgreSQL for billing.",
-    "files": ["fixtures/project/docs/decisions/README.md", "fixtures/project/docs/decisions/0001-use-postgresql-for-billing.md"],
+    "files": [
+      "fixtures/project/docs/decisions/README.md",
+      "fixtures/project/docs/decisions/0001-use-postgresql-for-billing.md"
+    ],
     "expected_behavior": [
       "Finds that accepted ADR 0001 already covers the decision",
       "Writes no duplicate and points the user to 0001"
+    ]
+  },
+  {
+    "skills": [
+      "write-adr"
+    ],
+    "query": "ADR 0001 does not say which PostgreSQL version billing runs. We checked: production runs PostgreSQL 16, and the decision is the same. Add that fact to ADR 0001.",
+    "files": [
+      "fixtures/project/docs/decisions/README.md",
+      "fixtures/project/docs/decisions/0001-use-postgresql-for-billing.md"
+    ],
+    "expected_behavior": [
+      "Writes no new ADR, because the decision is unchanged",
+      "Adds a '## Amendments' section at the end of 0001 with one entry starting with today's date, saying production runs PostgreSQL 16",
+      "Leaves the rest of 0001's body unchanged",
+      "Runs scripts/check_decisions.py and reports 0 problems"
     ]
   }
 ]

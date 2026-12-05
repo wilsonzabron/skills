@@ -8,7 +8,8 @@ argument-hint: "<short decision title> [supersedes NNNN]"
 # Write an ADR
 
 An ADR records one decision that a later reader would otherwise question. Keep each one short, keep the index current,
-and never edit an accepted ADR's body: a changed decision gets a new ADR that supersedes the old one.
+and never change what an accepted ADR decided: a changed decision gets a new ADR that supersedes the old one. Small
+follow-ups that keep the decision go in its Amendments section (step 7).
 
 ## 1. Find the decisions folder
 
@@ -64,7 +65,21 @@ Add `Supersedes NNNN` to the new ADR's Links. In the old ADR change only the sta
 leave its body as it is. If the new ADR replaces only part of the old one, say which part on the old status line
 (`accepted; the retry rule superseded by NNNN`).
 
-## 7. Update the index
+## 7. Amend, if the decision stays
+
+An accepted ADR's body is not rewritten. Three edits are allowed:
+
+- **The Status section**, as in step 6.
+- **A typo or a broken link**, when the fix does not change what a sentence says.
+- **An entry in `## Amendments`**, the last section, created on the first amendment. Each entry is one line that starts
+  with its date: `- 2026-12-05: The refund limit is 30 days; the Decision's "a month" means 30 days.` Use it for
+  corrected or added evidence, a clarification that keeps the decision, or the effect of a later ADR on this one
+  (`- 2026-12-05: ADR 0012 adds a per-merchant limit; this rule is unchanged for the default.`). Entries are added,
+  never edited or removed.
+
+If the follow-up changes what the ADR decided, it is not an amendment: write a new ADR that supersedes it (step 6).
+
+## 8. Update the index
 
 Add a row to the folder's `README.md` table, and update the old row when you superseded one:
 
@@ -74,7 +89,7 @@ Add a row to the folder's `README.md` table, and update the old row when you sup
 | [0001](0001-use-postgresql-for-billing.md) | Use PostgreSQL for billing | accepted |
 ```
 
-## 8. Check it
+## 9. Check it
 
 Run the bundled checker (its path is relative to this skill's folder) on the decisions folder and fix every problem it
 prints:
@@ -83,5 +98,6 @@ prints:
 python scripts/check_decisions.py docs/decisions
 ```
 
-It checks file names, unique numbers, the required sections, a valid status and an index row for every ADR. Then tell
+It checks file names, unique numbers, the required sections, a valid status, an index row for every ADR, and that an
+Amendments section comes last with a date on every entry. Then tell
 the user which ADR you wrote and which checks its Confirmation section requires. Do not commit unless the user asks.

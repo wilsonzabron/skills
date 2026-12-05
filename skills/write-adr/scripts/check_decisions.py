@@ -6,7 +6,8 @@ Usage: python check_decisions.py [FOLDER]
 FOLDER defaults to the first of docs/decisions, docs/adr, doc/adr and docs/architecture/decisions that exists under the
 current directory. For every NNNN-*.md file it checks the file name, that the number is unique, that the Status,
 Context, Decision, Consequences and Confirmation sections exist, that the status is a known one, and, when the folder
-has a README.md, that the README links the file. Exit code 1 lists every problem found. Standard library only.
+has a README.md, that the README links the file. An optional Amendments section must be the last section, and each of
+its entries must start with a date. Exit code 1 lists every problem found. Standard library only.
 """
 import re
 import sys
@@ -17,6 +18,23 @@ NAME = re.compile(r"^(\d{4})-[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
 NUMBERED = re.compile(r"^\d+-")
 SECTIONS = ["## Status", "## Context", "## Decision", "## Consequences", "## Confirmation"]
 STATUS = re.compile(r"^(proposed|accepted|rejected|deprecated|superseded by)\b", re.IGNORECASE)
+AMENDMENTS = "## Amendments"
+AMENDMENT_ENTRY = re.compile(r"^- \d{4}-\d{2}-\d{2}: \S")
+
+
+def amendment_problems(name, lines):
+    """Returns the problems in an ADR's Amendments section: it comes last, and each entry starts with a date."""
+    if AMENDMENTS not in lines:
+        return []
+    start = lines.index(AMENDMENTS)
+    body = lines[start + 1:]
+    problems = []
+    if any(line.startswith("## ") for line in body):
+        problems.append(f"{name}: '{AMENDMENTS}' must be the last section")
+    for line in body:
+        if line.startswith("- ") and not AMENDMENT_ENTRY.match(line):
+            problems.append(f"{name}: an amendment must start with its date, as '- YYYY-MM-DD: ...'")
+    return problems
 
 
 def find_folder(argv):
@@ -61,6 +79,7 @@ def check(folder):
         if not STATUS.match(status_of(lines)):
             problems.append(f"{path.name}: status must start with proposed, accepted, rejected, deprecated or "
                             "superseded by")
+        problems.extend(amendment_problems(path.name, lines))
         if index is not None and f"({path.name})" not in index:
             problems.append(f"{path.name}: no link in {readme.name}")
     return seen, problems
