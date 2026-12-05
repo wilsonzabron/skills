@@ -1,0 +1,10 @@
+{
+  "name": "comments",
+  "version": "1.0.0",
+  "description": "Keeps code comments short and current in any language: rewrite instead of append, one line per tag, no history, no commented-out code.",
+  "author": { "name": "wilsonzabron", "url": "https://github.com/wilsonzabron" },
+  "homepage": "https://github.com/wilsonzabron/comments-skill",
+  "repository": "https://github.com/wilsonzabron/comments-skill",
+  "license": "MIT",
+  "keywords": ["comments", "javadoc", "jsdoc", "docstrings", "documentation"]
+}

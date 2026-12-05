@@ -1,0 +1,17 @@
+{
+  "name": "comments-skill",
+  "owner": { "name": "wilsonzabron", "url": "https://github.com/wilsonzabron" },
+  "metadata": {
+    "description": "The write-comments skill for Claude Code and other Agent Skills clients."
+  },
+  "plugins": [
+    {
+      "name": "comments",
+      "source": "./",
+      "description": "Keeps code comments short and current in any language: rewrite instead of append, one line per tag, no history, no commented-out code.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "keywords": ["comments", "javadoc", "jsdoc", "docstrings"]
+    }
+  ]
+}
