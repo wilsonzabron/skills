@@ -11,7 +11,7 @@
       "strict": false,
       "skills": ["./skills/write-adr"],
       "description": "Writes, supersedes or amends architecture decision records in a short MADR-based format, after checking that the decision deserves one.",
-      "version": "1.1.0",
+      "version": "0.2.0",
       "license": "MIT",
       "keywords": ["adr", "madr", "documentation"]
     },
@@ -21,7 +21,7 @@
       "strict": false,
       "skills": ["./skills/write-comments"],
       "description": "Keeps code comments short and current in any language: rewrite instead of append, one line per tag, no history, no commented-out code.",
-      "version": "1.0.0",
+      "version": "0.1.0",
       "license": "MIT",
       "keywords": ["comments", "javadoc", "jsdoc", "docstrings"]
     },
@@ -31,7 +31,7 @@
       "strict": false,
       "skills": ["./skills/dry"],
       "description": "Keeps each rule, list and contract in one place, finds existing code before writing new code, and knows where DRY stops.",
-      "version": "1.0.0",
+      "version": "0.1.0",
       "license": "MIT",
       "keywords": ["dry", "reuse", "refactoring", "single-source-of-truth"]
     },
@@ -41,7 +41,7 @@
       "strict": false,
       "skills": ["./skills/generate"],
       "description": "Replaces hand-written mechanical work with generated types and clients, schema-first validation, migration generators, codemods and libraries.",
-      "version": "1.0.0",
+      "version": "0.1.0",
       "license": "MIT",
       "keywords": ["codegen", "codemod", "openapi", "zod", "boilerplate"]
     },
@@ -51,7 +51,7 @@
       "strict": false,
       "skills": ["./skills/test-scope"],
       "description": "Decides how many tests to write and where: risk tiers, agreed seams, one test per rule at the lowest layer, central cross-cutting checks, startup tests, and auditing a suite that grew too big.",
-      "version": "1.0.0",
+      "version": "0.1.0",
       "license": "MIT",
       "keywords": ["testing", "test-strategy", "test-pyramid", "coverage"]
     },

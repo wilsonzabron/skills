@@ -25,7 +25,8 @@ Versions follow Semantic Versioning 2.0.0 (<https://semver.org>).
   the props stop moving, the rules have been used on real work. Write down why when you make it.
 - **From `1.0.0`:** breaking raises major, an addition minor, a fix patch.
 - **A published version never changes.** A wrong release is fixed by the next patch, never by moving or deleting its
-  tag or re-uploading the same number.
+  tag or re-uploading the same number. The one exception: before anyone outside the team has installed it, the owner
+  may renumber or withdraw a release. Record that in the changelog.
 
 ## 2. What counts as breaking
 
