@@ -10,6 +10,7 @@ its own plugin, so a project enables only the ones it needs.
 | [dry](skills/dry/SKILL.md) | One place per rule, list and contract; find existing code before writing; wait for the third copy before abstracting. |
 | [generate](skills/generate/SKILL.md) | Generates types, clients and validation from one source, uses migration generators and codemods, and prefers a library to a home-made utility. |
 | [test-scope](skills/test-scope/SKILL.md) | Decides how many tests to write and where: effort by risk, one test per rule at the lowest layer, central cross-cutting checks, a startup test per app. Bundles scripts that measure a suite against open-source benchmarks. |
+| [release](skills/release/SKILL.md) | Semver with the 0.x rule, release notes written with the change, one check that versions, changelog and tags agree, tags that never move, GitHub releases from the changelog. Bundles a check for plugin marketplaces. |
 
 ## Install
 
@@ -22,6 +23,7 @@ Claude Code, as plugins:
 /plugin install dry@wilsonzabron-skills
 /plugin install generate@wilsonzabron-skills
 /plugin install tests@wilsonzabron-skills
+/plugin install release@wilsonzabron-skills
 ```
 
 For a whole team, add them to the project's `.claude/settings.json`:
@@ -36,7 +38,8 @@ For a whole team, add them to the project's `.claude/settings.json`:
     "comments@wilsonzabron-skills": true,
     "dry@wilsonzabron-skills": true,
     "generate@wilsonzabron-skills": true,
-    "tests@wilsonzabron-skills": true
+    "tests@wilsonzabron-skills": true,
+    "release@wilsonzabron-skills": true
   }
 }
 ```
@@ -70,6 +73,15 @@ python skills/test-scope/scripts/test_kinds.py <dir> [--top N]
 The first prints test lines per code line and tests per 1,000 code lines for each directory. The second sorts test
 names into kinds (refusals, authentication, tenant, idempotency, behaviour) and lists the largest test files. Both read
 Java, Kotlin, TypeScript, JavaScript, Python and Go.
+
+## The release check
+
+```bash
+python skills/release/scripts/check_release.py . [--tags]
+```
+
+It fails when a plugin's version is not semver, a listed skill folder has no `SKILL.md`, or `CHANGELOG.md` has no line
+naming the skill and version. With `--tags`, it also fails when the tag `<skill>-vX.Y.Z` is missing.
 
 ## Evals
 

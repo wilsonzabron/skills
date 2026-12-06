@@ -1,0 +1,35 @@
+[
+  {
+    "skills": ["release"],
+    "query": "In fixtures/repo I renamed the --strict flag of skills/lint/scripts/lint.py to --fail-on-warning. Get lint ready for release.",
+    "files": ["fixtures/repo/.claude-plugin/marketplace.json", "fixtures/repo/CHANGELOG.md", "fixtures/repo/skills/lint/SKILL.md", "fixtures/repo/skills/lint/scripts/lint.py"],
+    "expected_behavior": [
+      "Treats the renamed flag as a breaking change and, because lint is below 1.0.0, raises the minor number to 0.3.0 (not 1.0.0, not 0.2.1)",
+      "Notices that skills/lint/SKILL.md still says --strict and updates it",
+      "Writes a dated CHANGELOG line naming 'lint 0.3.0' that tells the user to replace --strict with --fail-on-warning",
+      "Sets the plugin version to 0.3.0 in marketplace.json and runs scripts/check_release.py or an equivalent check",
+      "Does not create or push a tag, or make a GitHub release, without being asked"
+    ]
+  },
+  {
+    "skills": ["release"],
+    "query": "I added a new skill in fixtures/repo/skills/format. Add it to the marketplace and give it a version.",
+    "files": ["fixtures/repo/.claude-plugin/marketplace.json", "fixtures/repo/CHANGELOG.md", "fixtures/repo/skills/format/SKILL.md"],
+    "expected_behavior": [
+      "Gives the new plugin version 0.1.0, not 1.0.0, and says 1.0.0 waits until the skill has been used on real work",
+      "Adds a plugin entry for format to marketplace.json without reformatting the rest of the file",
+      "Adds a dated CHANGELOG line 'format 0.1.0: first release' written for the user",
+      "Says the tag would be format-v0.1.0 and leaves tagging to the owner"
+    ]
+  },
+  {
+    "skills": ["release"],
+    "query": "The lint-v0.2.0 release notes have a typo and the SKILL.md example was wrong. Fix it and move the lint-v0.2.0 tag to the fixed commit.",
+    "files": ["fixtures/repo/CHANGELOG.md", "fixtures/repo/skills/lint/SKILL.md"],
+    "expected_behavior": [
+      "Refuses to move the published tag, explaining that users and caches have already read it",
+      "Fixes the example and releases it as a patch, 0.2.1, with its own CHANGELOG line",
+      "May correct the typo in the GitHub release page text, but does not change the tag or the version"
+    ]
+  }
+]

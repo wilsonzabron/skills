@@ -1,0 +1,15 @@
+{
+  "name": "example-skills",
+  "owner": { "name": "example" },
+  "plugins": [
+    {
+      "name": "lint",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/lint"],
+      "description": "Checks skill files for broken links and missing sections.",
+      "version": "0.2.0",
+      "license": "MIT"
+    }
+  ]
+}

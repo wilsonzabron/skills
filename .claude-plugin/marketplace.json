@@ -2,7 +2,7 @@
   "name": "wilsonzabron-skills",
   "owner": { "name": "wilsonzabron", "url": "https://github.com/wilsonzabron" },
   "metadata": {
-    "description": "Agent Skills for engineering work: decision records, code comments, DRY, code generation and test scope."
+    "description": "Agent Skills for engineering work: decision records, code comments, DRY, code generation, test scope and releases."
   },
   "plugins": [
     {
@@ -54,6 +54,16 @@
       "version": "1.0.0",
       "license": "MIT",
       "keywords": ["testing", "test-strategy", "test-pyramid", "coverage"]
+    },
+    {
+      "name": "release",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/release"],
+      "description": "Versions and releases the same way every time: semver with the 0.x rule, notes written with the change, one check that versions, changelog and tags agree, tags that never move, and GitHub releases from the changelog.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "keywords": ["release", "semver", "changelog", "versioning", "tags"]
     }
   ]
 }

@@ -1,10 +1,14 @@
 # Changelog
 
-Each skill has its own version, following semver: a change to a rule's meaning raises the major number, a new rule or
-clearer wording the minor number.
+Each skill has its own version, following semver, and its own tag, `<skill>-vX.Y.Z`. A new skill starts at `0.1.0`.
+Below `1.0.0`, a change to a rule's meaning raises the minor number, and a new rule or clearer wording the patch number.
+From `1.0.0`, a change to a rule's meaning raises the major number, a new rule the minor number, and clearer wording the
+patch number. `1.0.0` comes when a skill has been used on real work. The skills released before this rule started at
+`1.0.0`.
 
 ## 2026-12-06
 
+- release 0.1.0: first release, with the `check_release.py` marketplace check and three evals.
 - test-scope 1.0.0: first release, with the `test_ratio.py` and `test_kinds.py` scripts, measured benchmarks of five
   open-source projects, the sources it quotes, and three evals.
 
