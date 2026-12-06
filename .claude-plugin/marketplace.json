@@ -2,7 +2,7 @@
   "name": "wilsonzabron-skills",
   "owner": { "name": "wilsonzabron", "url": "https://github.com/wilsonzabron" },
   "metadata": {
-    "description": "Agent Skills for engineering work: decision records, code comments, DRY and code generation."
+    "description": "Agent Skills for engineering work: decision records, code comments, DRY, code generation and test scope."
   },
   "plugins": [
     {
@@ -44,6 +44,16 @@
       "version": "1.0.0",
       "license": "MIT",
       "keywords": ["codegen", "codemod", "openapi", "zod", "boilerplate"]
+    },
+    {
+      "name": "tests",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/test-scope"],
+      "description": "Decides how many tests to write and where: risk tiers, agreed seams, one test per rule at the lowest layer, central cross-cutting checks, startup tests, and auditing a suite that grew too big.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "keywords": ["testing", "test-strategy", "test-pyramid", "coverage"]
     }
   ]
 }

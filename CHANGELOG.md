@@ -3,6 +3,11 @@
 Each skill has its own version, following semver: a change to a rule's meaning raises the major number, a new rule or
 clearer wording the minor number.
 
+## 2026-12-06
+
+- test-scope 1.0.0: first release, with the `test_ratio.py` and `test_kinds.py` scripts, measured benchmarks of five
+  open-source projects, the sources it quotes, and three evals.
+
 ## 2026-12-05
 
 - The skills move into one collection, `wilsonzabron/skills`, with one plugin per skill. The history of

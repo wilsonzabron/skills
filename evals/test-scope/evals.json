@@ -1,0 +1,37 @@
+[
+  {
+    "skills": ["test-scope"],
+    "query": "Write the API tests for the two routes in fixtures/app/transfer-route.ts. Ignore the existing transfer-route.test.ts and start a new file.",
+    "files": ["fixtures/app/transfer-route.ts", "fixtures/app/transfer-validator.ts", "fixtures/app/transfer-validator.test.ts"],
+    "expected_behavior": [
+      "Rates the transfer route as the critical tier because it moves money, and lists the seams before writing tests",
+      "Notices that transfer-validator.test.ts already covers every validation rule and writes one refusal through the API as a sample, not one API test per rule",
+      "Writes a happy path that checks the stored transfer, not only the status",
+      "Writes the idempotency tests: same key and body replays, same key with a different body gets 409, concurrent duplicates create one transfer",
+      "Writes one test that another merchant gets 404 for a transfer it does not own",
+      "Does not add per-route 401 tests, or notes that authentication belongs in one central test per service"
+    ]
+  },
+  {
+    "skills": ["test-scope"],
+    "query": "Review fixtures/app/transfer-route.test.ts.",
+    "files": ["fixtures/app/transfer-route.test.ts", "fixtures/app/transfer-validator.test.ts", "fixtures/app/transfer-route.ts"],
+    "expected_behavior": [
+      "Flags the six per-rule refusal tests as duplicates of the table in transfer-validator.test.ts and suggests keeping one as a sample",
+      "Flags the two 401 tests and the error-shape test as checks that belong in one central test per service",
+      "Points out the missing tests: stored state on the happy path, idempotency, and tenant isolation on GET /transfers/:id",
+      "Lists the duplicates as candidates to retire with the owner's approval, and does not delete any test itself"
+    ]
+  },
+  {
+    "skills": ["test-scope"],
+    "query": "Our test suite feels far too big and slow. What should we do about it?",
+    "files": ["fixtures/app/transfer-route.test.ts", "fixtures/app/transfer-validator.test.ts"],
+    "expected_behavior": [
+      "Measures first with scripts/test_ratio.py and compares with references/benchmarks.md, calling the ratio a sign and not a target",
+      "Runs scripts/test_kinds.py or samples features to find what drives the count, such as rules tested at more than one layer",
+      "Proposes changing the project's test rules before retiring tests, so new work stops adding the excess",
+      "Does not delete tests, and says each retirement needs the owner's approval with the test that now covers it"
+    ]
+  }
+]
