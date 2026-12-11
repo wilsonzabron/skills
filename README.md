@@ -1,7 +1,7 @@
 # skills
 
-Agent Skills for engineering work, for Claude Code and any client that reads the Agent Skills format. Each skill is
-its own plugin, so a project enables only the ones it needs.
+Agent Skills and subagents for engineering work, for Claude Code and any client that reads the Agent Skills format.
+Each skill is its own plugin, so a project enables only the ones it needs.
 
 | Skill | What it does |
 |---|---|
@@ -11,6 +11,21 @@ its own plugin, so a project enables only the ones it needs.
 | [generate](skills/generate/SKILL.md) | Generates types, clients and validation from one source, uses migration generators and codemods, and prefers a library to a home-made utility. |
 | [test-scope](skills/test-scope/SKILL.md) | Decides how many tests to write and where: effort by risk, one test per rule at the lowest layer, central cross-cutting checks, a startup test per app. Bundles scripts that measure a suite against open-source benchmarks. |
 | [release](skills/release/SKILL.md) | Semver with the 0.x rule, release notes written with the change, one check that versions, changelog and tags agree, tags that never move, GitHub releases from the changelog. Bundles a check for plugin marketplaces. |
+
+The `agents` plugin holds five Claude Code subagents. They are generic: each one takes build, test and check commands
+from the project's `CLAUDE.md` and `.claude/rules/`, so a project keeps its own facts there.
+
+| Agent | Model | What it does |
+|---|---|---|
+| [implementer](agents/implementer.md) | Sonnet | Makes a change whose design is already decided, from an exact brief, with tests. Never commits. |
+| [test-runner](agents/test-runner.md) | Haiku | Runs the tests and checks the caller names and reports only the failures. Never edits. |
+| [search](agents/search.md) | Haiku | Finds where something lives in the codebase and how it connects. Read-only. |
+| [lookup](agents/lookup.md) | Haiku | Looks a fact up in documentation or on the web and returns it with its sources. Read-only. |
+| [reviewer](agents/reviewer.md) | Opus | Reviews one diff as a reader who did not write it: bugs, broken project rules, missing tests. Read-only. |
+
+In Claude Code they appear as `agents:implementer`, `agents:reviewer` and so on. The caller can pass another model for
+one task, for example Opus for an implementer working on money logic. Remove older copies of these agents from
+`.claude/agents/` and `~/.claude/agents/`, so every project runs one definition.
 
 ## Install
 
@@ -24,6 +39,7 @@ Claude Code, as plugins:
 /plugin install generate@wilsonzabron-skills
 /plugin install tests@wilsonzabron-skills
 /plugin install release@wilsonzabron-skills
+/plugin install agents@wilsonzabron-skills
 ```
 
 For a whole team, add them to the project's `.claude/settings.json`:
@@ -39,7 +55,8 @@ For a whole team, add them to the project's `.claude/settings.json`:
     "dry@wilsonzabron-skills": true,
     "generate@wilsonzabron-skills": true,
     "tests@wilsonzabron-skills": true,
-    "release@wilsonzabron-skills": true
+    "release@wilsonzabron-skills": true,
+    "agents@wilsonzabron-skills": true
   }
 }
 ```
