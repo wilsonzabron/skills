@@ -47,7 +47,10 @@ For a whole team, add them to the project's `.claude/settings.json`:
 ```json
 {
   "extraKnownMarketplaces": {
-    "wilsonzabron-skills": { "source": { "source": "github", "repo": "wilsonzabron/skills" } }
+    "wilsonzabron-skills": {
+      "source": { "source": "github", "repo": "wilsonzabron/skills" },
+      "autoUpdate": true
+    }
   },
   "enabledPlugins": {
     "adr@wilsonzabron-skills": true,
@@ -60,6 +63,10 @@ For a whole team, add them to the project's `.claude/settings.json`:
   }
 }
 ```
+
+With `autoUpdate`, Claude Code checks the marketplace a few minutes into each session and installs a plugin's new
+version when its `version` has changed; the update loads in the next session or after `/reload-plugins`. Without it,
+run `claude plugin update <plugin>@wilsonzabron-skills`. Each machine needs read access to this GitHub repository.
 
 Any client that reads Agent Skills, with the [skills CLI](https://github.com/vercel-labs/skills):
 
