@@ -41,7 +41,7 @@
       "strict": false,
       "skills": ["./skills/generate"],
       "description": "Replaces hand-written mechanical work with generated types and clients, schema-first validation, migration generators, codemods and libraries.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "MIT",
       "keywords": ["codegen", "codemod", "openapi", "zod", "boilerplate"]
     },

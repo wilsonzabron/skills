@@ -5,6 +5,11 @@ Below `1.0.0`, a change to a rule's meaning raises the minor number, and a new r
 From `1.0.0`, a change to a rule's meaning raises the major number, a new rule the minor number, and clearer wording the
 patch number. `1.0.0` comes when a skill has been used on real work. The `agents` plugin follows the same rule.
 
+## 2026-12-12
+
+- generate 0.1.1: the validation row names class-validator on the input class for code-first NestJS, where the
+  input class already declares the GraphQL or HTTP shape, so limits go there instead of into hand-written helpers.
+
 ## 2026-12-11
 
 - agents 0.1.0: first release, with five subagents: implementer, test-runner, search, lookup and reviewer. They name no
