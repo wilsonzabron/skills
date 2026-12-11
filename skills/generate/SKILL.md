@@ -28,7 +28,7 @@ Use what the project already has before adding a tool. Typical pairs:
 |---|---|---|
 | API spec (OpenAPI) | client types, clients, SDKs, docs | openapi-typescript, Hey API, orval, OpenAPI Generator |
 | Database schema or migrations | query types and table classes | jOOQ codegen, Prisma, Drizzle, sqlc |
-| One validation schema | the type and the runtime check | Zod, Valibot (TypeScript); Bean Validation on one record (Java) |
+| One validation schema | the type and the runtime check | Zod, Valibot (TypeScript); class-validator decorators on the input class that also declares the GraphQL or HTTP shape, run by one global pipe (code-first NestJS); Bean Validation on one record (Java) |
 | Migration tool | migration file and its name | the tool's own `generate` or `new` command |
 | One enum or code list | constants in each language or app | a shared package, or codegen from the spec |
 
