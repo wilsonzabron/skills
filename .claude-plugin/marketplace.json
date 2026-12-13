@@ -20,8 +20,8 @@
       "source": "./",
       "strict": false,
       "skills": ["./skills/write-comments"],
-      "description": "Keeps code comments short and current in any language: rewrite instead of append, one line per tag, no history, no commented-out code.",
-      "version": "0.1.0",
+      "description": "Keeps code comments short and current in any language: code first, workarounds with their cause and removal condition, rewrite instead of append, no history or plans, no commented-out code.",
+      "version": "0.2.0",
       "license": "MIT",
       "keywords": ["comments", "javadoc", "jsdoc", "docstrings"]
     },
