@@ -5,6 +5,21 @@ Below `1.0.0`, a change to a rule's meaning raises the minor number, and a new r
 From `1.0.0`, a change to a rule's meaning raises the major number, a new rule the minor number, and clearer wording the
 patch number. `1.0.0` comes when a skill has been used on real work. The `agents` plugin follows the same rule.
 
+## 2026-12-13
+
+- write-comments 0.2.0:
+  - Try the code first (a name, a type, a function or a test) before writing a comment.
+  - A workaround's comment names its outside cause and when it can go; technical debt lives where the project tracks
+    work (a tracker, a decision record or a debt list), and the code carries only a pointer to it, or a TODO with an
+    owner and removal condition where there is no such place.
+  - A ticket is cited only for a rule the code cannot show, never to say which ticket added the code.
+  - An outside model is named once, on the type.
+  - No file headers that restate a project convention or list the file's contents.
+  - No plans ("for now", "later").
+  - No comments repeating a declared name.
+  - Changing a rule means searching for every comment that describes it.
+  - The final check covers neighbouring comments too.
+
 ## 2026-12-12
 
 - generate 0.1.1: the validation row names class-validator on the input class for code-first NestJS, where the
