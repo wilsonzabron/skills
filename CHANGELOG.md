@@ -7,6 +7,16 @@ patch number. `1.0.0` comes when a skill has been used on real work. The `agents
 
 ## 2026-12-13
 
+- agents 0.2.0:
+  - Turn limits follow the work measured on a NestJS build: implementer 80 to 200 (whole tickets took 86 to 245 tool
+    calls), reviewer 40 to 100 (a branch-wide review ran out at 40), lookup 15 to 30 and test-runner 20 to 30. Search
+    stays at 20.
+  - The implementer saves turns (parallel reads, batched commands, Grep over whole-file reads, no read-back after an
+    edit).
+  - Near its limit, the implementer stops at a clean point and appends what is done and what is left to the progress
+    file the brief names.
+  - Committing stays with the caller, after review.
+
 - write-comments 0.2.0:
   - Try the code first (a name, a type, a function or a test) before writing a comment.
   - A workaround's comment names its outside cause and when it can go; technical debt lives where the project tracks
