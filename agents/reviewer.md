@@ -4,7 +4,7 @@ description: Reviews one diff for bugs, broken project rules and missing tests, 
 tools: Read, Grep, Glob, Bash
 model: opus
 effort: high
-maxTurns: 40
+maxTurns: 100
 color: red
 ---
 

@@ -4,7 +4,7 @@ description: Runs the project's tests, builds and repo checks and reports only w
 tools: Bash, Read, Grep, Glob
 model: haiku
 effort: low
-maxTurns: 20
+maxTurns: 30
 color: yellow
 ---
 

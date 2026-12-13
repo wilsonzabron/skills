@@ -4,7 +4,7 @@ description: Looks a fact up in documentation or on the web: a library's API, a 
 tools: WebSearch, WebFetch, Read, Glob, Grep
 model: haiku
 effort: low
-maxTurns: 15
+maxTurns: 30
 omitClaudeMd: true
 color: green
 ---
