@@ -23,15 +23,16 @@ A workaround is the case code cannot carry, because its cause is outside the cod
 race, a platform quirk. Its comment names that cause (an issue link, the bug, the ordering) and when the workaround can
 go ("remove once venues migrate before events"). A workaround with no removal condition is technical debt.
 
-Technical debt lives in a ticket. The code carries only the ticket id beside the shortcut, never a description of the
-debt.
+Technical debt lives where the project tracks work: an issue tracker, a decision record, or a debt list in the repo.
+The code carries only a pointer to that entry beside the shortcut, never a description of the debt. A project with no
+such place marks the shortcut with a TODO naming its owner and its removal condition.
 
 ## Rewrite, never append
 
 When you change code that has a comment, rewrite the comment so it describes the code as it is now. Do not add a clause
 for the new case next to the old text. A comment never tells history: no "previously", "now also", "after the fix",
 "no longer", "old rows". Nor does it tell plans: no "for now", "later", "will", "not yet". History belongs in the commit
-message, plans in the ticket.
+message, plans wherever the project tracks work.
 
 When you change a rule, search the code for comments that describe it (its identifiers and its terms), not only the
 comment beside your change, and rewrite or delete each one.
