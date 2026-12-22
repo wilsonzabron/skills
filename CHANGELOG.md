@@ -7,6 +7,9 @@ patch number. `1.0.0` comes when a skill has been used on real work. The `agents
 
 ## 2026-12-22
 
+- agents 0.3.0: the implementer's turn limit drops from 200 to 80, so one run stays near 200k tokens of context. A
+  200-turn run re-reads its whole growing context on every turn. A ticket larger than 80 turns is split by the caller,
+  or continued by a fresh run from the progress file, not by resuming the old run.
 - agents 0.2.1: the implementer, reviewer and test-runner never start an interpreter that reads its program from
   standard input (`python -`, a bare `python` or `node`, a heredoc piped into one). Three subagents did so in one
   session and two hung until killed; an earlier one looped in the background and filled the disk with 9 GB of logs.
