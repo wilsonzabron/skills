@@ -5,6 +5,12 @@ Below `1.0.0`, a change to a rule's meaning raises the minor number, and a new r
 From `1.0.0`, a change to a rule's meaning raises the major number, a new rule the minor number, and clearer wording the
 patch number. `1.0.0` comes when a skill has been used on real work. The `agents` plugin follows the same rule.
 
+## 2026-12-22
+
+- agents 0.2.1: the implementer, reviewer and test-runner never start an interpreter that reads its program from
+  standard input (`python -`, a bare `python` or `node`, a heredoc piped into one). Three subagents did so in one
+  session and two hung until killed; an earlier one looped in the background and filled the disk with 9 GB of logs.
+
 ## 2026-12-13
 
 - agents 0.2.0:
