@@ -4,7 +4,7 @@ description: Makes mechanical code changes from an exact brief: renames, moving 
 tools: Read, Edit, Write, Glob, Grep, Bash, Skill
 model: sonnet
 effort: medium
-maxTurns: 80
+maxTurns: 100
 color: blue
 ---
 
