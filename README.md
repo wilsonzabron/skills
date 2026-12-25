@@ -17,14 +17,14 @@ from the project's `CLAUDE.md` and `.claude/rules/`, so a project keeps its own 
 
 | Agent | Model | What it does |
 |---|---|---|
-| [implementer](agents/implementer.md) | Sonnet | Makes a change whose design is already decided, from an exact brief, with tests. Never commits. |
+| [implementer](agents/implementer.md) | Opus 5.5 | Makes a change whose design is already decided, from an exact brief, with tests. Never commits. |
 | [test-runner](agents/test-runner.md) | Haiku | Runs the tests and checks the caller names and reports only the failures. Never edits. |
 | [search](agents/search.md) | Haiku | Finds where something lives in the codebase and how it connects. Read-only. |
 | [lookup](agents/lookup.md) | Haiku | Looks a fact up in documentation or on the web and returns it with its sources. Read-only. |
 | [reviewer](agents/reviewer.md) | Opus | Reviews one diff as a reader who did not write it: bugs, broken project rules, missing tests. Read-only. |
 
 In Claude Code they appear as `agents:implementer`, `agents:reviewer` and so on. The caller can pass another model for
-one task, for example Opus for an implementer working on money logic. Remove older copies of these agents from
+one task, for example Sonnet for an implementer doing a plain rename. Remove older copies of these agents from
 `.claude/agents/` and `~/.claude/agents/`, so every project runs one definition.
 
 ## Install

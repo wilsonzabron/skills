@@ -2,7 +2,7 @@
 name: implementer
 description: Makes mechanical code changes from an exact brief: renames, moving code, applying one pattern across files, writing tests to a given spec, updating mocks. Use for low-level work whose design is already decided. Not for design, architecture decisions, reviews or anything touching production.
 tools: Read, Edit, Write, Glob, Grep, Bash, Skill
-model: sonnet
+model: claude-opus-5-5
 effort: medium
 maxTurns: 100
 color: blue

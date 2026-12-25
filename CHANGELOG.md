@@ -5,6 +5,10 @@ Below `1.0.0`, a change to a rule's meaning raises the minor number, and a new r
 From `1.0.0`, a change to a rule's meaning raises the major number, a new rule the minor number, and clearer wording the
 patch number. `1.0.0` comes when a skill has been used on real work. The `agents` plugin follows the same rule.
 
+## 2026-12-25
+
+- agents 0.4.0: the implementer runs on Opus 5.5 instead of Sonnet. The caller can still pass another model for one task.
+
 ## 2026-12-22
 
 - agents 0.3.0: the implementer's turn limit drops from 200 to 100, so one run stays near 200k tokens of context. A
