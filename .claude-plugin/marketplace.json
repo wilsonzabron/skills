@@ -76,8 +76,8 @@
         "./agents/lookup.md",
         "./agents/reviewer.md"
       ],
-      "description": "Five subagents a main session hands work to: implementer (Sonnet), test-runner, search and lookup (Haiku), and reviewer (Opus). They take each project's commands from its CLAUDE.md.",
-      "version": "0.3.0",
+      "description": "Five subagents a main session hands work to: implementer (Opus 5.5), test-runner, search and lookup (Haiku), and reviewer (Opus). They take each project's commands from its CLAUDE.md.",
+      "version": "0.4.0",
       "license": "MIT",
       "keywords": ["subagents", "delegation", "code-review", "testing", "search"]
     }
